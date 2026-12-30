@@ -13,7 +13,8 @@ WITH CTE as (
     then 'Spring'
     when  MONTH(TO_TIMESTAMP(STARTED_AT )) in (6,7,8)
     then 'Summer'
-    else 'Autum' end as season
+    else 'Autum' end as season,
+    {{function('STARTED_AT')}}
     from {{source('demo','bike')}}
     where started_at!='started_at'
 )
